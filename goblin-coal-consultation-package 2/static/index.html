@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Book a Private Consultation — Goblin & Coal</title>
+  <meta name="description" content="Book a private Goblin & Coal consultation." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/">GOBLIN &amp; COAL</a>
+  <nav class="nav">
+    <a href="/collections">Collections</a>
+    <a href="/bespoke">Bespoke</a>
+    <a href="/about">About</a>
+    <a href="/journal">Journal</a>
+    <a href="/contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-image" role="img" aria-label="Goblin & Coal consultation"></div>
+  <div class="hero-copy">
+    <p class="eyebrow">CONSULTATION</p>
+    <h1>Book a Private<br/>Consultation</h1>
+    <p>Every Goblin &amp; Coal piece begins with a conversation. Whether you're commissioning a bespoke garment, refining your wardrobe, or preparing for an important occasion, our consultations are designed to understand your story before we begin creating.</p>
+    <a class="btn" href="#booking">BOOK YOUR SESSION <span>→</span></a>
+  </div>
+</section>
+
+<section id="booking" class="booking-shell">
+  <form id="consultationForm" class="form-panel">
+    <div class="progress">
+      <span class="active">1 DETAILS</span><span>2 DATE &amp; TIME</span><span>3 PAYMENT</span><span>4 CONFIRMATION</span>
+    </div>
+
+    <section class="section-card">
+      <div class="section-title"><span>1</span><h2>PERSONAL DETAILS</h2></div>
+      <div class="grid two">
+        <label>Full Name *<input name="fullName" required autocomplete="name" /></label>
+        <label>Phone Number *<input name="phone" required autocomplete="tel" /></label>
+      </div>
+      <label>Email Address *<input type="email" name="email" required autocomplete="email" /></label>
+      <label>Residential Address *<input name="address" required autocomplete="street-address" /></label>
+    </section>
+
+    <section class="section-card">
+      <div class="section-title"><span>2</span><h2>SELECT CONSULTATION TYPE</h2></div>
+      <div class="cards three" id="typeCards">
+        <button type="button" class="choice selected" data-type="virtual">
+          <strong>Virtual Consultation</strong>
+          <small>Meet remotely via Google Meet or Zoom.</small>
+        </button>
+        <button type="button" class="choice" data-type="home">
+          <strong>Home Call</strong>
+          <small>A private consultation at your preferred location.</small>
+          <em>₦50,000 per hour</em>
+        </button>
+        <button type="button" class="choice" data-type="studio">
+          <strong>Studio Walk-In</strong>
+          <small>Visit the Goblin &amp; Coal studio.</small>
+          <em>Strictly by Appointment Only</em>
+        </button>
+      </div>
+      <input type="hidden" name="consultationType" id="consultationType" value="virtual" />
+    </section>
+
+    <section class="section-card">
+      <div class="section-title"><span>3</span><h2>DATE &amp; TIME</h2></div>
+      <div class="grid two">
+        <label>Preferred Date<input type="date" name="date" id="date" required /></label>
+        <label>Preferred Time<input type="time" name="time" id="time" required /></label>
+      </div>
+      <p class="helper">Appointment confirmation will be sent after availability has been reviewed.</p>
+    </section>
+
+    <section class="section-card">
+      <div class="section-title"><span>4</span><h2>TELL US ABOUT YOUR PROJECT</h2></div>
+      <label><textarea name="message" rows="5" maxlength="1000" placeholder="Describe what you're looking for, the occasion, preferred garments, inspiration, deadlines, or anything that would help us prepare for your consultation."></textarea></label>
+    </section>
+
+    <section class="section-card">
+      <div class="section-title"><span>5</span><h2>CHOOSE YOUR SESSION</h2></div>
+      <div class="cards three" id="durationCards">
+        <button type="button" class="choice duration" data-duration="30" data-price="25000">
+          <strong>30 Minutes</strong>
+          <small>Virtual Consultation</small>
+          <em>₦25,000</em>
+        </button>
+        <button type="button" class="choice duration selected" data-duration="60" data-price="50000">
+          <strong>1 Hour</strong>
+          <small>Virtual Consultation<br/>Home Call<br/>Studio Consultation</small>
+          <em>₦50,000</em>
+        </button>
+        <button type="button" class="choice duration" data-duration="extended" data-price="0">
+          <strong>Extended Consultation (1 Hour+)</strong>
+          <small>For weddings, wardrobe planning, creative direction, capsule wardrobes, or multiple garments.</small>
+          <em>Custom quotation</em>
+        </button>
+      </div>
+      <input type="hidden" name="duration" id="duration" value="60" />
+    </section>
+
+    <section class="section-card">
+      <div class="section-title"><span>6</span><h2>PAYMENT PREFERENCE</h2></div>
+      <div class="cards two" id="paymentCards">
+        <button type="button" class="choice selected" data-payment="now">
+          <strong>Pay Now</strong>
+          <small>Complete payment immediately to secure your booking.</small>
+        </button>
+        <button type="button" class="choice" data-payment="final">
+          <strong>Pay with Final Order</strong>
+          <small>The consultation fee will be added to your final invoice if you proceed with a Goblin &amp; Coal order.</small>
+        </button>
+      </div>
+      <input type="hidden" name="paymentPreference" id="paymentPreference" value="now" />
+    </section>
+
+    <button class="btn submit-btn" type="submit">CONFIRM BOOKING <span>→</span></button>
+    <p id="formStatus" class="status" aria-live="polite"></p>
+  </form>
+
+  <aside class="summary">
+    <p class="eyebrow">YOUR BOOKING SUMMARY</p>
+    <div class="summary-card">
+      <dl>
+        <div><dt>Consultation Type</dt><dd id="sumType">Virtual Consultation</dd></div>
+        <div><dt>Date</dt><dd id="sumDate">Not selected</dd></div>
+        <div><dt>Time</dt><dd id="sumTime">Not selected</dd></div>
+        <div><dt>Duration</dt><dd id="sumDuration">1 Hour</dd></div>
+        <div><dt>Payment Option</dt><dd id="sumPayment">Pay Now</dd></div>
+      </dl>
+      <p class="estimated">Estimated Cost <strong id="sumPrice">₦50,000</strong></p>
+    </div>
+
+    <div class="info-card">
+      <p>Studio consultations are available strictly by appointment.</p>
+      <p>Appointment requests are reviewed within 24 hours.</p>
+      <p>Home consultations are currently available within selected locations.</p>
+    </div>
+  </aside>
+</section>
+</main>
+
+<footer>GOBLIN &amp; COAL</footer>
+<script src="./app.js"></script>
+</body>
+</html>

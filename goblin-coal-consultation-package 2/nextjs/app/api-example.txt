@@ -1,0 +1,20 @@
+POST /api/consultations
+
+Request:
+{
+  "fullName": "Customer Name",
+  "phone": "+234...",
+  "email": "customer@example.com",
+  "address": "Abuja, Nigeria",
+  "consultationType": "virtual | home | studio",
+  "date": "2026-08-15",
+  "time": "14:00",
+  "message": "Wedding consultation",
+  "duration": "30 | 60 | extended",
+  "paymentPreference": "now | final"
+}
+
+Server-side price rules:
+virtual + 30 => 25000 NGN
+virtual/home/studio + 60 => 50000 NGN
+extended => custom quote
